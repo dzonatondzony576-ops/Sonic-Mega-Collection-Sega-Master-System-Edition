@@ -1,0 +1,11 @@
+#include "SMSlib.h"
+
+SMS_EMBED_SEGA_ROM_HEADER(9999, 0);
+SMS_EMBED_SDSC_HEADER(1, 0, 2026, 12, 2, "You", "SMCP MS Edition", "first build");
+
+void main(void) {
+    SMS_init();
+    SMS_setSpritePaletteColor(0, RGB(3, 3, 3));
+    SMS_displayOn();
+    for (;;);
+}
