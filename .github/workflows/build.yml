@@ -1,0 +1,20 @@
+name: build
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDCC
+        run: sudo apt-get update && sudo apt-get install -y sdcc
+      - name: Get devkitSMS
+        run: git clone https://github.com/sverx/devkitSMS.git
+      - name: Build ROM
+        run: |
+          chmod +x devkitSMS/sms.sh
+          PATH=$PATH:$PWD/devkitSMS devkitSMS/sms.sh main
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: smcp-ms-rom
+          path: main.sms
